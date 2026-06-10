@@ -110,7 +110,7 @@ tests/                      Ensemble unit tests
 ```bash
 pip install -r requirements-dev.txt
 python -m compileall -q app.py ensemble.py data/scraping
-pytest
+python -m pytest
 ```
 
 ## Limitations

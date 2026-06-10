@@ -28,4 +28,4 @@ jobs:
               print(f"validated {notebook}")
           PY
       - name: Run tests
-        run: pytest -q
+        run: python -m pytest -q
