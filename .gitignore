@@ -1,0 +1,25 @@
+.DS_Store
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+.env
+.env.*
+!.env.example
+
+# Local data and generated artifacts
+data/*.csv
+data/*.parquet
+data/csv/
+data/json/
+models/
+checkpoints/
+outputs/
+*.safetensors
+*.bin
+
+# Notebook and editor state
+.ipynb_checkpoints/
+.idea/
+.vscode/

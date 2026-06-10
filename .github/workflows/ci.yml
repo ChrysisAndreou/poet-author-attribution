@@ -1,0 +1,31 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install test dependencies
+        run: pip install -r requirements-dev.txt
+      - name: Check Python syntax
+        run: python -m compileall -q app.py ensemble.py data/scraping
+      - name: Validate notebooks
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+
+          for notebook in Path("notebooks").rglob("*.ipynb"):
+              with notebook.open(encoding="utf-8") as handle:
+                  json.load(handle)
+              print(f"validated {notebook}")
+          PY
+      - name: Run tests
+        run: pytest -q
